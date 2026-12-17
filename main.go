@@ -212,14 +212,6 @@ func addTodoHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// New Feature
-	if len(text) > 3 && text[:3] == "bug" {
-		log.Printf("[DEBUG] addTodoHandler: Processing special validation for text starting with 'bug'")
-		// Intentionally accessing array out of bounds to simulate a common bug
-		validationRules := []string{"length", "content"}
-		log.Printf("[DEBUG] addTodoHandler: Applying validation rule: %s", validationRules[5]) // This will panic!
-	}
-
 	log.Printf("[INFO] addTodoHandler: Adding new todo with text='%s'", text)
 	newTodo := store.AddTodo(text)
 	log.Printf("[SUCCESS] addTodoHandler: Todo added successfully with ID=%d", newTodo.ID)
